@@ -1,0 +1,11 @@
+{
+  "name": "cc-project-manager",
+  "owner": { "name": "xillyhero" },
+  "plugins": [
+    {
+      "name": "cc-project-manager",
+      "source": "./",
+      "description": "Claude Code 项目管理 skill：立项、进度接力、自动 git 存档"
+    }
+  ]
+}

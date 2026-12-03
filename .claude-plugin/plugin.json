@@ -1,0 +1,9 @@
+{
+  "name": "cc-project-manager",
+  "description": "Claude Code 项目管理 skill：立项搭结构、每次对话自动接上进度、做完任务自动更新进度并 git 存档、提醒何时开新对话。适用于任何类型的项目。",
+  "author": { "name": "xillyhero" },
+  "homepage": "https://github.com/xillyhero/cc-project-manager",
+  "repository": "https://github.com/xillyhero/cc-project-manager",
+  "license": "MIT",
+  "keywords": ["project-management", "workflow", "git", "progress"]
+}

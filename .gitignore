@@ -1,0 +1,8 @@
+# 网盘分发用的压缩包，由 build.py 生成
+dist/
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/

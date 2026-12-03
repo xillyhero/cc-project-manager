@@ -1,0 +1,38 @@
+project_manager —— Claude Code 项目管理 skill
+项目主页：https://github.com/xillyhero/cc-project-manager
+
+【它能做什么】
+在 Claude Code 里做需要多次对话才能完成的项目时，它会帮你：
+· 立项：搭好文件夹结构，写好 CLAUDE.md 和 进度.md，用 git 存档
+· 每次开新对话自动接上进度，不用重新交代
+· 做完一个任务自动更新进度、git 存档，并提醒你该开新对话了
+适用于任何类型的项目：视频、写作、课程、软件、研究……
+
+【安装】任选一种，不要重复安装
+方法一（Windows）：把压缩包完整解压，双击"双击安装.bat"。
+
+方法二（Windows / Mac 通用）：把压缩包解压，打开 Claude Code，输入：
+    把 <解压出来的 skills\project_manager 文件夹路径> 安装为我的个人 skill
+  在终端里可以直接把文件夹拖进来，路径会自动填上。
+
+方法三（能打开 GitHub 的话，可以收到更新）：在 Claude Code 里输入
+    /plugin install cc-project-manager --marketplace xillyhero/cc-project-manager
+
+方法四（手动）：把 skills 文件夹里的 project_manager 文件夹复制到
+    Windows：C:\Users\你的用户名\.claude\skills\
+    Mac：~/.claude/skills/  （在访达里按 Cmd+Shift+G，输入这个路径）
+  没有 skills 文件夹就新建一个。
+
+装好后打开 Claude Code。已经开着的会自动识别，找不到命令就重启一次。
+
+【使用】
+/project_manager init 项目描述    立项（建议先按 Shift+Tab 切到 Plan 模式）
+/project_manager start 任务       开工
+/project_manager done             收工（更新进度 + git 存档）
+/project_manager status           体检
+/project_manager github           开启 GitHub 私有仓库备份（可选）
+立项之后，开工和收工大多会自动进行，不用每次手动输入。
+git 存档需要电脑装有 git（https://git-scm.com）。没有 git 也能用，只是不能存档。
+
+【更新】下载新版本，按同样方法再装一次，会自动替换旧版本。
+【卸载】删除 .claude/skills/ 里的 project_manager 文件夹。
