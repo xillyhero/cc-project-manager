@@ -11,6 +11,7 @@
 - 从已有文件能看出项目类型吗（代码、视频素材、文稿、表格……）？
 - 如果当前目录像是用户主目录、桌面、下载这类杂物目录，或者有大量看起来无关的文件，先确认是不是真的要在这里立项。
 - 如果已经立过项（有 `进度.md`），告诉用户，问是要补全缺的部分还是重新规划。
+- 有没有做过首次设置：按 [setup.md](setup.md) 第 1 步查自动存档和 `/pm` 装没装。都没装的，在第 2 步提问时顺便问要不要先装上（同意就按 setup.md 装好再继续立项）；不装也不影响立项。
 
 ## 2. 问清关键问题
 
@@ -49,7 +50,7 @@
 
 ## 5. 生成文件
 
-- **根目录 `CLAUDE.md`**：按 [templates/root-CLAUDE.md](templates/root-CLAUDE.md) 填写。注释和没有内容的小节要删掉。"工作约定"一节原样照抄。其中单独占一行的 `@./进度.md` 能让进度在每次对话时自动加载，不能漏，也不能改写法：中文文件名不带 `./` 前缀，或者和别的文字写在同一行，都不会被加载。只写每次对话都必须知道的东西，尽量控制在 80 行以内。已有 CLAUDE.md 时不覆盖，只把缺的部分（尤其是"工作约定"一节）追加进去，并告诉用户改了什么。
+- **根目录 `CLAUDE.md`**：按 [templates/root-CLAUDE.md](templates/root-CLAUDE.md) 填写。注释和没有内容的小节要删掉。"工作约定"一节原样照抄，只有两处按实际情况调整：没装自动存档就删掉"自动存档兜底"那一条；没装 `/pm` 就把里面的 `/pm` 换成 `/project_manager`。其中单独占一行的 `@./进度.md` 能让进度在每次对话时自动加载，不能漏，也不能改写法：中文文件名不带 `./` 前缀，或者和别的文字写在同一行，都不会被加载。只写每次对话都必须知道的东西，尽量控制在 80 行以内。已有 CLAUDE.md 时不覆盖，只把缺的部分（尤其是"工作约定"一节）追加进去，并告诉用户改了什么。
 - **根目录 `进度.md`**：按 [templates/progress.md](templates/progress.md) 填写。把刚才确定下来的事写进"已定决定"，第一批待办写具体。
 - **子文件夹 CLAUDE.md**：按 [templates/sub-CLAUDE.md](templates/sub-CLAUDE.md) 填写，只写该文件夹专属的规则，不重复根目录已有的内容。
 - 建出第 4 步确认过的文件夹。要用 git 的话，空文件夹里放一个 `.gitkeep`，否则 git 不会记录它。
@@ -60,15 +61,15 @@
 - `.gitignore`：参考 [templates/gitignore-reference.md](templates/gitignore-reference.md)，按项目实际会用到的文件类型挑选，不要整份照抄。
 - 依次执行 `git init`、`git add -A`、`git commit -m "立项：<项目名>"`。
 - 提交前用 `git config user.name` 检查有没有配置提交者身份。没有的话先问用户用什么名字和邮箱，不要自己编，也不要从账号信息里取。
-- 没装 git：跳过，告诉用户装好后再运行一次 `/project_manager init` 就能补上。
-- 用户要 GitHub 备份：本地提交完成后，按 [github.md](github.md) 开启。中途卡住（比如需要用户自己登录），立项的其他部分照样算完成，告诉用户登录好后运行 `/project_manager github` 接着做。
+- 没装 git：跳过，告诉用户装好后再运行一次 `/pm init` 就能补上。
+- 用户要 GitHub 备份：本地提交完成后，按 [github.md](github.md) 开启。中途卡住（比如需要用户自己登录），立项的其他部分照样算完成，告诉用户登录好后运行 `/pm github` 接着做。
 
 ## 7. 交代日常用法
 
-最后用几行告诉用户：
+最后用几行告诉用户（没装 `/pm` 的，把下面的 `/pm` 换成 `/project_manager`）：
 
-- 开工：`/project_manager start <任务>`（每个任务开一段新对话，先 `/clear`）
-- 收工：`/project_manager done`（更新进度并存档；开启了 GitHub 备份的会顺便推送）
-- 体检：`/project_manager status`
-- 以后想加 GitHub 备份：`/project_manager github`
+- 开工：每个任务开一段新对话（先 `/clear`），直接说要做什么就行，不用输入命令；进度会自动加载
+- 收工：任务做完 Claude 会自动收工（更新进度并存档，开启了 GitHub 备份的会顺便推送）；想手动收工就说"收工"或输入 `/pm done`
+- 自动兜底（装了自动存档才说）：`/clear` 或退出时，没提交的改动会自动 git 提交
+- 体检：`/pm status`；以后想加 GitHub 备份：`/pm github`
 - 同一个任务还没做完但对话太长了：`/compact`；换任务：`/clear`

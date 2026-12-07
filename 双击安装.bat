@@ -36,6 +36,7 @@ echo  安装成功！
 echo  位置：%DEST%
 echo.
 echo  打开 Claude Code，输入 /project_manager 就能使用。
+echo  推荐先输入 /project_manager setup 做一次首次设置（自动存档、/pm 简写）。
 echo  如果 Claude Code 已经开着却找不到这个命令，重启一次即可。
 
 :end

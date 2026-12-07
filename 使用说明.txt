@@ -25,14 +25,22 @@ project_manager —— Claude Code 项目管理 skill
 
 装好后打开 Claude Code。已经开着的会自动识别，找不到命令就重启一次。
 
-【使用】
+【装好后先做一次首次设置（推荐）】
+在 Claude Code 里输入 /project_manager setup，回答两三个问题，会帮你装好：
+· 自动存档：输入 /clear 或退出时，自动保存已立项项目里的改动
+· /pm 简写：以后 /pm done 就等于 /project_manager done
+不设置也能正常使用。Mac 版未在真机上实测。
+
+【使用】（装了 /pm 的，下面的 /project_manager 都可以换成 /pm）
+/project_manager setup            首次设置（自动存档、/pm 简写）
 /project_manager init 项目描述    立项（建议先按 Shift+Tab 切到 Plan 模式）
 /project_manager start 任务       开工
 /project_manager done             收工（更新进度 + git 存档）
 /project_manager status           体检
 /project_manager github           开启 GitHub 私有仓库备份（可选）
-立项之后，开工和收工大多会自动进行，不用每次手动输入。
+立项之后，开工和收工大多会自动进行：/clear 开新对话后直接说要做什么就行。
 git 存档需要电脑装有 git（https://git-scm.com）。没有 git 也能用，只是不能存档。
 
-【更新】下载新版本，按同样方法再装一次，会自动替换旧版本。
-【卸载】删除 .claude/skills/ 里的 project_manager 文件夹。
+【更新】下载新版本，按同样方法再装一次，会自动替换旧版本。装了自动存档的，再运行一次 /project_manager setup。
+【卸载】删除 .claude/skills/ 里的 project_manager 文件夹。做过首次设置的，再删掉 .claude/skills/pm 和 .claude/hooks/project_manager，
+        以及 .claude/settings.json 里 SessionEnd 中指向 autosave 的那一项。

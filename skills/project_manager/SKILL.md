@@ -1,8 +1,8 @@
 ---
 name: project_manager
-description: 项目管理：把需要多次对话才能完成的项目管起来，适用于任何类型的项目（视频/动画、写作、课程、软件、研究、活动等）。init 立项：搭目录、写 CLAUDE.md 和 进度.md、git 存档；start 开工：接着进度做；done 收工：更新进度并自动 git 提交（开启备份时推送到 GitHub），提醒开新对话；status 体检：查看进度和上下文健康度；github：开启 GitHub 私有仓库备份。
+description: 项目管理：把需要多次对话才能完成的项目管起来，适用于任何类型的项目（视频/动画、写作、课程、软件、研究、活动等）。init 立项：搭目录、写 CLAUDE.md 和 进度.md、git 存档；start 开工：接着进度做；done 收工：更新进度并自动 git 提交（开启备份时推送到 GitHub），提醒开新对话；status 体检：查看进度和上下文健康度；github：开启 GitHub 私有仓库备份；setup 首次设置：可选装上自动存档和 /pm 简写。
 when_to_use: 项目根目录有 进度.md 时——用户开始做一个任务（start）；一个任务刚做完，或用户说"先到这/收工/今天就这样"（done）；用户问进度、项目状况（status）；用户想把项目备份到 GitHub（github）。当前目录没有 进度.md，而用户要开始一个需要多次对话才能做完的项目时——建议立项（init），用户同意后才执行。
-argument-hint: "init 项目描述 | start 任务 | done | status | github"
+argument-hint: "init 项目描述 | start 任务 | done | status | github | setup"
 ---
 
 # 项目管理起手式
@@ -17,6 +17,7 @@ argument-hint: "init 项目描述 | start 任务 | done | status | github"
 - **按需读取**：只读当前任务需要的文件，不要"把所有文件都看一遍"。大文件先看文件名、目录、开头几行。
 - **先问再动**：修改已有的 CLAUDE.md、移动或重命名用户已有的文件、安装软件、在 GitHub 上建仓库之前，先征得同意。
 - **项目根目录** = 放 `进度.md` 的那个目录。从当前目录往上找；找不到就当作还没立项。
+- **给用户的命令提示**：用户装了 `/pm` 简写（`~/.claude/skills/pm` 存在）就写 `/pm …`，否则写 `/project_manager …`。
 
 ## 分派
 
@@ -29,7 +30,8 @@ argument-hint: "init 项目描述 | start 任务 | done | status | github"
 | `done` / `收工` | 收工 |
 | `status` / `体检` | 体检 |
 | `github` / `备份` | 开启 GitHub 私有仓库备份：先完整读一遍 [github.md](github.md) 再动手 |
-| 没有参数 | 没立项 → 问用户要不要立项；已立项 → 做一次简短的体检，并列出上面的子命令 |
+| `setup` / `设置` | 首次设置：先完整读一遍 [setup.md](setup.md) 再动手 |
+| 没有参数 | 没立项 → 问用户要不要立项；已立项 → 做一次简短的体检，并列出上面的子命令。还没做过首次设置的（见 setup.md 第 1 步），提一句可以运行 `setup` |
 
 ### 由 Claude 自动调用时
 
@@ -78,7 +80,7 @@ argument-hint: "init 项目描述 | start 任务 | done | status | github"
    - **推送**：只有根目录 CLAUDE.md 写着"GitHub 备份：已开启"时，提交后运行 `git push`。失败了（没网、登录过期、文件太大、远程有本地没有的提交）就告诉用户原因和解决办法；本地提交不受影响。绝不用 `--force`。没开启就不推送。
 
    不是 git 仓库就跳过，提一句可以用 `/project_manager init` 补上。
-6. 最后一句话告诉用户：已存档（推送了的话说"已备份到 GitHub"）；下一个任务先 `/clear`，再 `/project_manager start <任务>`。
+6. 最后一句话告诉用户：已存档（推送了的话说"已备份到 GitHub"）；下一个任务先 `/clear`，再直接说要做什么（或用开工命令）。
 
 ## status：体检
 
