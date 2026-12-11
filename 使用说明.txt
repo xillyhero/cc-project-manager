@@ -38,7 +38,7 @@ project_manager —— Claude Code 项目管理 skill
 /project_manager done             收工（更新进度 + git 存档）
 /project_manager status           体检
 /project_manager github           开启 GitHub 私有仓库备份（可选）
-立项之后，开工和收工大多会自动进行：/clear 开新对话后直接说要做什么就行。
+立项之后，开工和收工大多会自动进行：直接说要做什么就行。一组相关任务在同一段对话里接着做，整组做完或换到无关的事时再 /clear 开新对话。
 git 存档需要电脑装有 git（https://git-scm.com）。没有 git 也能用，只是不能存档。
 
 【更新】下载新版本，按同样方法再装一次，会自动替换旧版本。装了自动存档的，再运行一次 /project_manager setup。
